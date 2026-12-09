@@ -1,0 +1,34 @@
+No files changed, compilation skipped
+
+Ran 8 tests for test/Attaque.t.sol:AttaqueVulnerableTest
+[PASS] test_F1_PriseControleAdmin() (gas: 44526)
+[PASS] test_F2_EcraserScrutinEffaceLesVotes() (gas: 250178)
+[PASS] test_F3_DoubleVote() (gas: 137980)
+[PASS] test_F3_ElecteursFantomes() (gas: 1258732)
+[PASS] test_F4_DesinscrireApresVote() (gas: 192607)
+[PASS] test_F5_ProlongerApresLaFin() (gas: 214094)
+[PASS] test_F6_ClotureAnticipee() (gas: 130098)
+[PASS] test_F7_AnnulerScrutin() (gas: 118336)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.96ms (2.65ms CPU time)
+
+Ran 17 tests for test/Securise.t.sol:SecuriseTest
+[PASS] test_F1_AdminBloque() (gas: 45766)
+[PASS] test_F2_EcraserBloque() (gas: 81675)
+[PASS] test_F3_DoubleVoteBloque() (gas: 223011)
+[PASS] test_F3_FantomesBloques() (gas: 227214)
+[PASS] test_F4_DesinscrireBloque() (gas: 214862)
+[PASS] test_F5_ProlongerBloque() (gas: 75431)
+[PASS] test_F6_ClotureAnticipeeBloquee() (gas: 39677)
+[PASS] test_F7_AnnulerBloque() (gas: 216799)
+[PASS] test_Legit_AdminPeutAnnulerSansVote() (gas: 45644)
+[PASS] test_Legit_AdminPeutProlongerAvantLaFin() (gas: 55943)
+[PASS] test_Legit_AucunVote() (gas: 55272)
+[PASS] test_Legit_Egalite() (gas: 344796)
+[PASS] test_Legit_FluxComplet() (gas: 508664)
+[PASS] test_Legit_NonInscritNePeutPasVoter() (gas: 44038)
+[PASS] test_Legit_ScrutinSeFermeALaDate() (gas: 95868)
+[PASS] test_Legit_TransfertAdminEnDeuxEtapes() (gas: 129898)
+[PASS] test_Legit_UnSeulVoteParElecteur() (gas: 185826)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 2.18ms (3.95ms CPU time)
+
+Ran 2 test suites in 7.31ms (4.14ms CPU time): 25 tests passed, 0 failed, 0 skipped (25 total tests)

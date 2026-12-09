@@ -1,0 +1,57 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/Attaque.t.sol:AttaqueVulnerableTest
+[PASS] test_F3_DoubleVote() (gas: 137980)
+Traces:
+  [137980] AttaqueVulnerableTest::test_F3_DoubleVote()
+    ├─ [118953] DemosVote_Attaquant::attaqueDoubleVote(0)
+    │   ├─ [24442] DemosVote::inscrireElecteur(DemosVote_Attaquant: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   │   ├─ emit ElecteurInscrit(compte: DemosVote_Attaquant: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   │   └─ ← [Stop]
+    │   ├─ [58579] DemosVote::voter(0)
+    │   │   ├─ emit VoteExprime(compte: DemosVote_Attaquant: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], indexOption: 0)
+    │   │   └─ ← [Stop]
+    │   ├─ [2542] DemosVote::inscrireElecteur(DemosVote_Attaquant: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   │   ├─ emit ElecteurInscrit(compte: DemosVote_Attaquant: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   │   └─ ← [Stop]
+    │   ├─ [4679] DemosVote::voter(0)
+    │   │   ├─ emit VoteExprime(compte: DemosVote_Attaquant: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], indexOption: 0)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Stop]
+    ├─ [2841] DemosVote::obtenirResultat(0) [staticcall]
+    │   └─ ← [Return] 2
+    ├─ [2449] DemosVote::totalVotes() [staticcall]
+    │   └─ ← [Return] 2
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 588.10µs (98.60µs CPU time)
+
+Ran 1 test for test/Securise.t.sol:SecuriseTest
+[PASS] test_F3_DoubleVoteBloque() (gas: 223011)
+Traces:
+  [223011] SecuriseTest::test_F3_DoubleVoteBloque()
+    ├─ [0] VM::expectRevert(Reserve a l'admin)
+    │   └─ ← [Return]
+    ├─ [29754] DemosVote_Attaquant::attaqueDoubleVote(0)
+    │   ├─ [2920] DemosVoteSecurise::inscrireElecteur(DemosVote_Attaquant: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   │   └─ ← [Revert] Reserve a l'admin
+    │   └─ ← [Revert] Reserve a l'admin
+    ├─ [52354] DemosVoteSecurise::inscrireElecteur(0x00000000000000000000000000000000000A11cE)
+    │   ├─ emit ElecteurInscrit(compte: 0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [86775] DemosVoteSecurise::voter(0)
+    │   ├─ emit VoteExprime(compte: 0x00000000000000000000000000000000000A11cE, indexOption: 0)
+    │   └─ ← [Stop]
+    ├─ [0] VM::expectRevert(Deja inscrit)
+    │   └─ ← [Return]
+    ├─ [31141] DemosVoteSecurise::inscrireElecteur(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Revert] Deja inscrit
+    ├─ [2885] DemosVoteSecurise::obtenirResultat(0) [staticcall]
+    │   └─ ← [Return] 1
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 624.60µs (162.10µs CPU time)
+
+Ran 2 test suites in 6.31ms (1.21ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

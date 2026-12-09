@@ -1,0 +1,31 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/Securise.t.sol:SecuriseTest
+[PASS] test_F3_DoubleVoteBloque() (gas: 223011)
+Traces:
+  [223011] SecuriseTest::test_F3_DoubleVoteBloque()
+    ├─ [0] VM::expectRevert(Reserve a l'admin)
+    │   └─ ← [Return]
+    ├─ [29754] DemosVote_Attaquant::attaqueDoubleVote(0)
+    │   ├─ [2920] DemosVoteSecurise::inscrireElecteur(DemosVote_Attaquant: [0x2e234DAe75C793f67A35089C9d99245E1C58470b])
+    │   │   └─ ← [Revert] Reserve a l'admin
+    │   └─ ← [Revert] Reserve a l'admin
+    ├─ [52354] DemosVoteSecurise::inscrireElecteur(0x00000000000000000000000000000000000A11cE)
+    │   ├─ emit ElecteurInscrit(compte: 0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [86775] DemosVoteSecurise::voter(0)
+    │   ├─ emit VoteExprime(compte: 0x00000000000000000000000000000000000A11cE, indexOption: 0)
+    │   └─ ← [Stop]
+    ├─ [0] VM::expectRevert(Deja inscrit)
+    │   └─ ← [Return]
+    ├─ [31141] DemosVoteSecurise::inscrireElecteur(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Revert] Deja inscrit
+    ├─ [2885] DemosVoteSecurise::obtenirResultat(0) [staticcall]
+    │   └─ ← [Return] 1
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.05ms (258.40µs CPU time)
+
+Ran 1 test suite in 6.15ms (1.05ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
