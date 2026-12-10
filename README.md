@@ -126,7 +126,3 @@ attacker contract** can be replayed against both versions.
 - A voter's real identity is verified off-chain.
 - `block.timestamp` can be shifted by a few seconds by validators; the impact is
   negligible for a poll lasting several hours.
-
-## 8. Deliverables
-
-The report and the presentation are submitted separately from this repository.
