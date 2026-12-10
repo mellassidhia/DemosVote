@@ -23,7 +23,6 @@ contract SecuriseTest is Test {
         secure.creerScrutin("Question ?", opts, 24);
     }
 
-    // ===== The attacks from step 2 must now be rejected =====
 
     function test_F1_AdminBloque() public {
         vm.expectRevert(bytes(NON_ADMIN));
@@ -35,7 +34,6 @@ contract SecuriseTest is Test {
         vm.expectRevert(bytes(NON_ADMIN));
         attaquant.attaqueEcraser();
 
-        // even the real admin cannot overwrite a poll
         string[] memory opts = new string[](2);
         opts[0] = "A";
         opts[1] = "B";
@@ -47,7 +45,6 @@ contract SecuriseTest is Test {
         vm.expectRevert(bytes(NON_ADMIN));
         attaquant.attaqueDoubleVote(0);
 
-        // even the real admin cannot reset a voter
         secure.inscrireElecteur(alice);
         vm.prank(alice);
         secure.voter(0);
@@ -98,8 +95,6 @@ contract SecuriseTest is Test {
         vm.expectRevert("Annulation impossible");
         secure.annulerScrutin();
     }
-
-    // ===== Legitimate behaviour must still work =====
 
     function test_Legit_FluxComplet() public {
         secure.inscrireElecteur(alice);
@@ -182,7 +177,7 @@ contract SecuriseTest is Test {
 
     function test_Legit_TransfertAdminEnDeuxEtapes() public {
         secure.modifierAdministrateur(alice);
-        assertEq(secure.administrateur(), address(this)); // not changed yet
+        assertEq(secure.administrateur(), address(this));
 
         vm.prank(bob);
         vm.expectRevert("Non propose");

@@ -33,19 +33,19 @@ contract AttaqueVulnerableTest is Test {
         attaquant.attaqueEcraser();
 
         assertEq(vote.obtenirQuestion(), "Question truquee");
-        assertEq(vote.obtenirResultat(0), 0); // the vote disappeared
-        assertEq(vote.totalVotes(), 1);       // but the total still says 1
+        assertEq(vote.obtenirResultat(0), 0); 
+        assertEq(vote.totalVotes(), 1);       
     }
 
     function test_F3_DoubleVote() public {
         attaquant.attaqueDoubleVote(0);
-        assertEq(vote.obtenirResultat(0), 2); // 1 address, 2 votes
+        assertEq(vote.obtenirResultat(0), 2); 
         assertEq(vote.totalVotes(), 2);
     }
 
     function test_F3_ElecteursFantomes() public {
         attaquant.attaqueFantomes(1, 5);
-        assertEq(vote.obtenirResultat(1), 5); // 5 fake voters
+        assertEq(vote.obtenirResultat(1), 5); 
     }
 
     function test_F4_DesinscrireApresVote() public {
@@ -57,8 +57,8 @@ contract AttaqueVulnerableTest is Test {
 
         (bool inscrit, bool aVote, ) = vote.electeurs(alice);
         assertFalse(inscrit);
-        assertFalse(aVote);                   // her record is gone
-        assertEq(vote.obtenirResultat(0), 1); // her vote is still counted
+        assertFalse(aVote);                   
+        assertEq(vote.obtenirResultat(0), 1); 
     }
 
     function test_F5_ProlongerApresLaFin() public {
@@ -72,7 +72,7 @@ contract AttaqueVulnerableTest is Test {
         attaquant.attaqueProlonger();
 
         vm.prank(alice);
-        vote.voter(0);                        // now it works again
+        vote.voter(0);                        
         assertEq(vote.obtenirResultat(0), 1);
     }
 

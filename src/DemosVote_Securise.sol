@@ -22,9 +22,9 @@ contract DemosVoteSecurise {
     }
 
     address public administrateur;
-    address public adminPropose;          // FIX F1: two-step admin transfer
+    address public adminPropose;          
     Scrutin public scrutin;
-    bool public scrutinCree;              // FIX F2: a poll can only be created once
+    bool public scrutinCree;              
     bool public finalise;
     bool public annule;
     mapping(address => Electeur) public electeurs;
@@ -41,7 +41,6 @@ contract DemosVoteSecurise {
     event AdminPropose(address propose);
     event AdminChange(address ancien, address nouveau);
 
-    // FIX F1/F2/F3/F4/F5/F7: every sensitive function uses this check
     modifier seulAdmin() {
         require(msg.sender == administrateur, "Reserve a l'admin");
         _;
@@ -51,16 +50,12 @@ contract DemosVoteSecurise {
         administrateur = msg.sender;
     }
 
-    // ===== Poll management =====
-
     function creerScrutin(
         string memory question,
         string[] memory options,
         uint dureeHeures
     ) public seulAdmin {
-        // FIX F2: admin only, and only once (a running poll cannot be overwritten)
         require(!scrutinCree, "Scrutin deja cree");
-        // FIX F8: input validation
         require(options.length >= 2 && options.length <= 20, "2 a 20 options");
         require(dureeHeures >= 1 && dureeHeures <= 720, "Duree invalide");
         for (uint i = 0; i < options.length; i++) {
@@ -84,7 +79,6 @@ contract DemosVoteSecurise {
         emit ScrutinCree(question, scrutin.dateDebut, scrutin.dateFin);
     }
 
-    // FIX F6: anyone may finalise, but only AFTER the deadline and only once
     function cloturerScrutin() public {
         require(scrutinCree, "Aucun scrutin");
         require(!annule, "Scrutin annule");
@@ -108,7 +102,6 @@ contract DemosVoteSecurise {
             }
         }
 
-        // FIX F6: no fake winner when there are no votes or a tie
         if (maxVotes == 0) {
             emit ResultatFinal("Aucun vote", 0);
         } else if (egalite) {
@@ -118,7 +111,6 @@ contract DemosVoteSecurise {
         }
     }
 
-    // FIX F5: admin only, before the deadline, extension only, capped at 30 days total
     function prolongerVote(uint heuresSupplementaires) public seulAdmin {
         require(scrutin.estActif && !annule && !finalise, "Scrutin inactif");
         require(block.timestamp <= scrutin.dateFin, "Vote deja termine");
@@ -132,9 +124,6 @@ contract DemosVoteSecurise {
         emit ScrutinProlonge(nouvelleFin);
     }
 
-    // ===== Voter registration =====
-
-    // FIX F3: admin only, cannot register twice (so aVote can never be reset)
     function inscrireElecteur(address compte) public seulAdmin {
         require(!finalise && !annule, "Scrutin termine");
         require(!scrutinCree || block.timestamp <= scrutin.dateFin, "Inscriptions closes");
@@ -144,15 +133,12 @@ contract DemosVoteSecurise {
         emit ElecteurInscrit(compte);
     }
 
-    // FIX F4: admin only, and never after the voter has voted
     function desinscrireElecteur(address compte) public seulAdmin {
         require(electeurs[compte].estInscrit, "Non inscrit");
         require(!electeurs[compte].aVote, "A deja vote");
         delete electeurs[compte];
         emit ElecteurDesinscrit(compte);
     }
-
-    // ===== Voting =====
 
     function voter(uint indexOption) public {
         require(scrutinCree && scrutin.estActif, "Le scrutin n'est pas actif");
@@ -162,7 +148,6 @@ contract DemosVoteSecurise {
         require(!electeurs[msg.sender].aVote, "A deja vote");
         require(indexOption < scrutin.options.length, "Option invalide");
 
-        // effects first (checks-effects pattern)
         electeurs[msg.sender].aVote = true;
         electeurs[msg.sender].voteChoisi = indexOption;
         resultats[indexOption].nombreVotes += 1;
@@ -170,8 +155,6 @@ contract DemosVoteSecurise {
 
         emit VoteExprime(msg.sender, indexOption);
     }
-
-    // ===== Results (unchanged) =====
 
     function obtenirResultat(uint indexOption) public view returns (uint) {
         return resultats[indexOption].nombreVotes;
@@ -185,9 +168,6 @@ contract DemosVoteSecurise {
         return scrutin.options;
     }
 
-    // ===== Admin =====
-
-    // FIX F1: admin only; this only PROPOSES, the new admin must accept
     function modifierAdministrateur(address nouveauAdmin) public seulAdmin {
         require(nouveauAdmin != address(0), "Adresse nulle");
         adminPropose = nouveauAdmin;
@@ -201,7 +181,6 @@ contract DemosVoteSecurise {
         adminPropose = address(0);
     }
 
-    // FIX F7: admin only, and impossible once a vote has been cast
     function annulerScrutin() public seulAdmin {
         require(scrutinCree && scrutin.estActif && !finalise, "Annulation impossible");
         require(totalVotes == 0, "Annulation impossible");
